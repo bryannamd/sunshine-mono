@@ -37,7 +37,7 @@ swift -module-cache-path /private/tmp/sunshine-swift-cache scripts/proof_jamo_co
 - `jamo-compose-verification.json`: 추가한 합자 수, 다른 표와 기존 기능 보존 검사.
 - `jamo-compose-release-verification.json`: 한글·ASCII 전수 엄격 렌더링, 기존 리거처와 배포 형식 검사.
 
-Rex·Ghostty 화면에서 직접 확인한 결과는 아니다. Ghostty는 macOS에서 CoreText로 글자를 조합하므로 같은 결과를 기대한다.
+Ghostty 화면에서 0.5.2를 설치해 확인했다. NFD 한글(`한글`)과 완성형+종성(`가`+`ᆨ`)이 모두 한 글자로 붙어 보였다. Rex 화면은 확인하지 않았다. Rex도 Ghostty 엔진을 쓰므로 같은 결과를 기대한다.
 
 ## 라이선스
 
