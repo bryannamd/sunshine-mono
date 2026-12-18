@@ -1,0 +1,20 @@
+[
+  {
+    "style": "Regular",
+    "ligatures": 21945,
+    "feature": "ccmp (shared by all scripts)",
+    "other_tables_unchanged": true,
+    "existing_features_unchanged": true,
+    "base_sha256": "01fb40b4f1234d9dbb700d1109fc45a0b09d56147f8708c8a43c326c792326d4",
+    "sha256": "6340f35f57774312c431cda3c747a822de63b65b8d07e1f28e04790eafcc1b5e"
+  },
+  {
+    "style": "Bold",
+    "ligatures": 21945,
+    "feature": "ccmp (shared by all scripts)",
+    "other_tables_unchanged": true,
+    "existing_features_unchanged": true,
+    "base_sha256": "8a6e87f3a4d17ada59845526f6983820d4c5cc1bf2bbed8a22c2152c277cf105",
+    "sha256": "f60eafec725fcaee0a93b1ad73c009ffee8003c8ca7217dc8d3b776c702d6603"
+  }
+]

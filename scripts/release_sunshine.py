@@ -13,6 +13,33 @@ VERSION='0.3.0'
 OUT=ROOT/'fonts/releases'/VERSION
 URL='https://github.com/bryannamd/sunshine-mono'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def jamo_composition(font):
+ # CoreText does not normalize NFD Hangul (macOS file names); without these
+ # ccmp ligatures jamo render apart (issue #1). Count syllables reachable as
+ # L V [T] and LV + T from every script's default ccmp.
+ g=font['GSUB'].table;cmap=font.getBestCmap();lookups=g.LookupList.Lookup
+ def ligs(i):
+  out={};l=lookups[i]
+  for st in l.SubTable:
+   if l.LookupType==7:st=st.ExtSubTable
+   if st.LookupType==4:
+    for first,items in st.ligatures.items():
+     for lg in items:out[(first,*lg.Component)]=lg.LigGlyph
+  return out
+ counts=[]
+ for s in g.ScriptList.ScriptRecord:
+  ls=s.Script.DefaultLangSys;found={}
+  for fi in ls.FeatureIndex:
+   r=g.FeatureList.FeatureRecord[fi]
+   if r.FeatureTag=='ccmp':
+    for i in r.Feature.LookupListIndex:found.update(ligs(i))
+  ok=0
+  for cp in range(0xAC00,0xD7A4):
+   i=cp-0xAC00;t=i%28;want=cmap[cp]
+   seq=(cmap[0x1100+i//588],cmap[0x1161+i//28%21])+((cmap[0x11A7+t],) if t else ())
+   ok+=found.get(seq)==want and (not t or found.get((cmap[cp-t],cmap[0x11A7+t]))==want)
+  counts.append(ok)
+ return min(counts)
 def main(source_dir=None, report_path=None, readme_path=None, extra_licenses=(),
          source_description='Iosevka and Source Han Sans', extra_credit=''):
  OUT.mkdir(parents=True,exist_ok=True)
@@ -48,6 +75,8 @@ def main(source_dir=None, report_path=None, readme_path=None, extra_licenses=(),
   cmap=renamed.getBestCmap()
   for cp in range(0xAC00,0xD7A4):assert renamed['hmtx'][cmap[cp]][0]==1100
   for cp in range(32,127):assert renamed['hmtx'][cmap[cp]][0]==550
+  # Releases from 0.5.2 on must keep NFD Hangul composition in every script.
+  if (major,minor,patch)>=(0,5,2):assert jamo_composition(renamed)==11172,'NFD Hangul composition missing'
   for op in OPERATORS:
    off,w1=shape(target,op,False);on,w2=shape(target,op,True)
    assert off!=on and w1==w2==550*len(op)

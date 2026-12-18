@@ -1,0 +1,26 @@
+[
+  {
+    "composed" : 11172,
+    "failed_count" : 0,
+    "failed_sample" : [
+
+    ],
+    "filename_sample_identical" : true,
+    "font" : "fonts\/jamo-compose\/MMCodingB3-Regular.ttf",
+    "ligatures_after_hangul_same_as_0_5_1" : true,
+    "partial_lv_t_composed" : 10773,
+    "style" : "Regular"
+  },
+  {
+    "composed" : 11172,
+    "failed_count" : 0,
+    "failed_sample" : [
+
+    ],
+    "filename_sample_identical" : true,
+    "font" : "fonts\/jamo-compose\/MMCodingB3-Bold.ttf",
+    "ligatures_after_hangul_same_as_0_5_1" : true,
+    "partial_lv_t_composed" : 10773,
+    "style" : "Bold"
+  }
+]
